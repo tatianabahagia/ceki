@@ -7,12 +7,12 @@ const Hero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-            Periksa Teks, Gambar atau URL untuk{' '}
-            <span className="text-blue-600">Keamanan</span>
+            Takut kena penipuan? Cek dulu di{' '}
+            <span className="text-blue-600">CekiCeki!</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-600 mb-4 max-w-3xl mx-auto">
-            Deteksi apakah itu penipuan, phishing, atau ancaman potensial lainnya
+            Bisa cek gambar, link dan URL biar ga kena scam/tipu!
           </p>
           
           <div className="inline-block bg-blue-100 text-blue-800 px-6 py-3 rounded-full font-semibold mb-12">
