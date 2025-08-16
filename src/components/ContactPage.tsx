@@ -287,7 +287,7 @@ const ContactPage: React.FC = () => {
                     💰 Apakah CekiCeki gratis?
                   </h3>
                   <p className="text-gray-600 text-sm">
-                    Ya, kami menyediakan versi gratis dengan fitur analisis dasar. Untuk fitur AI canggih, diperlukan konfigurasi API key yang juga tersedia gratis.
+                    Ya, kami menyediakan versi gratis dengan fitur analisis dasar. Untuk fitur AI canggih, diperlukan konfigurasi API key yang tersedia gratis.
                   </p>
                 </div>
 
@@ -296,7 +296,7 @@ const ContactPage: React.FC = () => {
                     🎯 Seberapa akurat deteksi ancaman?
                   </h3>
                   <p className="text-gray-600 text-sm">
-                    Dengan AI Google Gemini, tingkat akurasi mencapai 95%. Namun, selalu gunakan penilaian pribadi dan verifikasi melalui sumber resmi.
+                    Dengan teknologi AI canggih, tingkat akurasi mencapai 95%. Namun, selalu gunakan penilaian pribadi dan verifikasi melalui sumber resmi.
                   </p>
                 </div>
               </div>
