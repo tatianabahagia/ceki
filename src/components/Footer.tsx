@@ -37,6 +37,7 @@ const Footer: React.FC = () => {
               </a>
               <a href="#" className="text-gray-400 hover:text-white transition-colors">Status</a>
           </div>
+          </div>
         </div>
       </div>
     </footer>
