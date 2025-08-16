@@ -36,7 +36,6 @@ const Footer: React.FC = () => {
                 <ExternalLink className="w-4 h-4" />
               </a>
               <a href="#" className="text-gray-400 hover:text-white transition-colors">Status</a>
-        <p className="text-gray-400 text-sm leading-relaxed text-left">
           </div>
         </div>
       </div>
