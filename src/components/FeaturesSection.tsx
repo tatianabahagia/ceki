@@ -6,7 +6,7 @@ const FeaturesSection: React.FC = () => {
     {
       icon: Brain,
       title: 'AI Canggih',
-      description: 'Menggunakan Google Gemini AI untuk deteksi ancaman dengan akurasi tinggi',
+      description: 'Menggunakan teknologi AI terdepan untuk deteksi ancaman dengan akurasi tinggi',
       color: 'bg-purple-100 text-purple-600',
       benefits: ['Akurasi 95%', 'Pembelajaran Real-time', 'Deteksi Pola Canggih']
     },

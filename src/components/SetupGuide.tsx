@@ -12,20 +12,20 @@ const SetupGuide: React.FC = () => {
 
   const apiServices = [
     {
-      name: 'Google Gemini AI',
+      name: 'AI Analysis Service',
       key: 'VITE_GEMINI_API_KEY',
       required: true,
       free: true,
       freeLimit: '15 requests per minute, 1,500 requests per day',
       pricing: 'Free tier available, paid plans from $0.35/1M tokens',
-      description: 'Powers the AI analysis for text, images, and URLs',
+      description: 'Menganalisis teks, gambar, dan URL dengan AI canggih',
       setupUrl: 'https://makersuite.google.com/app/apikey',
       instructions: [
-        'Visit Google AI Studio',
-        'Sign in with your Google account',
-        'Click "Get API Key"',
-        'Create a new API key',
-        'Copy the key and add it to your .env file'
+        'Kunjungi AI Studio',
+        'Masuk dengan akun Anda',
+        'Klik "Get API Key"',
+        'Buat API key baru',
+        'Salin key dan tambahkan ke file .env'
       ]
     },
     {
@@ -82,7 +82,7 @@ const SetupGuide: React.FC = () => {
               <div className="flex items-center space-x-3">
                 <div className={`w-3 h-3 rounded-full ${service.required ? 'bg-red-500' : 'bg-yellow-500'}`}></div>
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900">{service.name}</h3>
+                  <strong>🚀 Mulai Cepat (100% Gratis)</strong>
                   <p className="text-sm text-gray-600">{service.description}</p>
                   <div className="flex items-center space-x-2 mt-2">
                     <span className={`inline-block px-2 py-1 text-xs rounded-full ${
@@ -91,10 +91,10 @@ const SetupGuide: React.FC = () => {
                       : 'bg-yellow-100 text-yellow-800'
                     }`}>
                       {service.required ? 'Required' : 'Optional'}
-                    </span>
-                    <span className="inline-block px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">
-                      FREE TIER
-                    </span>
+                    1. Dapatkan API key gratis (hanya 2 menit) <br/>
+                    2. Tambahkan ke file .env <br/>
+                    3. Mulai deteksi penipuan dengan AI canggih! <br/>
+                    <strong>Sempurna untuk penggunaan pribadi dan proyek kecil.</strong>
                   </div>
                 </div>
               </div>

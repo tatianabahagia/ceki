@@ -7,7 +7,7 @@ A comprehensive web application that uses AI to detect scams, phishing attempts,
 - **Text Analysis**: Detect phishing emails, scam messages, and social engineering attempts
 - **Image Analysis**: Identify fake login screens, fraudulent payment pages, and suspicious QR codes
 - **URL Analysis**: Check websites for malware, phishing, and suspicious patterns
-- **Real-time AI Processing**: Powered by Google Gemini AI for accurate threat detection
+- **Real-time AI Processing**: Powered by advanced AI for accurate threat detection
 - **Multiple Security APIs**: Integration with VirusTotal and Google Safe Browsing
 - **Responsive Design**: Works seamlessly on desktop and mobile devices
 
@@ -25,7 +25,7 @@ Create a `.env` file in the project root:
 
 ```env
 # Required for AI analysis
-VITE_GEMINI_API_KEY=your_gemini_api_key_here
+VITE_GEMINI_API_KEY=your_ai_api_key_here
 
 # Optional for enhanced URL scanning
 VITE_VIRUSTOTAL_API_KEY=your_virustotal_api_key_here
@@ -34,9 +34,9 @@ VITE_SAFE_BROWSING_API_KEY=your_google_safe_browsing_api_key_here
 
 ### 3. Get API Keys
 
-#### Google Gemini AI (Required)
-1. Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
-2. Sign in with your Google account
+#### AI Analysis Service (Required)
+1. Visit [AI Studio](https://makersuite.google.com/app/apikey)
+2. Sign in with your account
 3. Click "Get API Key"
 4. Create a new API key
 5. Copy the key to your `.env` file
@@ -63,7 +63,7 @@ npm run dev
 ## How It Works
 
 ### Text Analysis
-- Uses Google Gemini AI to analyze text content
+- Uses advanced AI to analyze text content
 - Identifies common scam patterns and phishing attempts
 - Provides detailed threat assessment and recommendations
 
@@ -88,7 +88,7 @@ npm run dev
 ## Technology Stack
 
 - **Frontend**: React + TypeScript + Tailwind CSS
-- **AI Service**: Google Gemini AI
+- **AI Service**: Advanced AI Analysis
 - **Security APIs**: VirusTotal, Google Safe Browsing
 - **Build Tool**: Vite
 - **Icons**: Lucide React
@@ -104,7 +104,7 @@ npm run dev
 
 ### Free Tier Limits (All APIs are FREE to start!)
 
-- **Google Gemini AI**: 
+- **AI Analysis Service**: 
   - ✅ **FREE**: 15 requests/minute, 1,500 requests/day
   - 💰 **Paid**: From $0.35 per 1M tokens (very affordable)
 

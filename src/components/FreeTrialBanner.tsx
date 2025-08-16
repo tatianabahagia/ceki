@@ -21,7 +21,7 @@ const FreeTrialBanner: React.FC = () => {
           <div className="hidden md:flex items-center space-x-6">
             <div className="flex items-center space-x-2">
               <CheckCircle className="w-5 h-5 text-green-200" />
-              <span className="text-sm">Gemini AI</span>
+              <span className="text-sm">AI Canggih</span>
             </div>
             <div className="flex items-center space-x-2">
               <CheckCircle className="w-5 h-5 text-green-200" />
