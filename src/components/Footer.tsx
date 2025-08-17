@@ -8,8 +8,8 @@ const Footer: React.FC = () => {
         <div className="text-center">
           {/* Brand */}
           <div className="space-y-4 mb-8">
-            <div className="flex items-center space-x-3">
-              <div className="flex items-center justify-center w-10 h-10 bg-blue-600 rounded-lg mx-auto">
+            <div className="flex items-center justify-center space-x-3">
+              <div className="flex items-center justify-center w-10 h-10 bg-blue-600 rounded-lg">
                 <Shield className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -17,8 +17,8 @@ const Footer: React.FC = () => {
                 <p className="text-sm text-gray-400">Perlindungan Bertenaga AI</p>
               </div>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Melindungi pengguna di seluruh dunia dari penipuan, phishing, dan ancaman online menggunakan teknologi AI canggih.
+            <p className="text-gray-400 text-sm leading-relaxed text-left max-w-2xl mx-auto">
+              Melindungi pengguna internet Indonesia dari penipuan, phishing, dan ancaman online menggunakan teknologi AI canggih.
             </p>
           </div>
         </div>
