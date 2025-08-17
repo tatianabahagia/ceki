@@ -41,7 +41,7 @@ const FeaturesSection: React.FC = () => {
     {
       icon: Globe,
       title: 'Global Threat Database',
-      description: 'Terintegrasi dengan VirusTotal dan Google Safe Browsing',
+      description: 'Database ancaman global dengan update real-time',
       color: 'bg-indigo-100 text-indigo-600',
       benefits: ['Database Global', 'Update Real-time', 'Threat Intelligence']
     }
