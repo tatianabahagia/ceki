@@ -1,7 +1,12 @@
 import React from 'react';
 import { Zap, Shield, CheckCircle } from 'lucide-react';
+import { trialLimitService } from '../services/trialLimitService';
+import { useAuth } from '../contexts/AuthContext';
 
 const FreeTrialBanner: React.FC = () => {
+  const { currentUser } = useAuth();
+  const trialInfo = trialLimitService.getTrialInfo();
+  
   const hasRealAPI = import.meta.env.VITE_GEMINI_API_KEY && 
                      import.meta.env.VITE_GEMINI_API_KEY !== 'your_gemini_api_key_here';
 
@@ -37,6 +42,40 @@ const FreeTrialBanner: React.FC = () => {
     );
   }
 
+  // Show trial limit info for non-registered users
+  if (!currentUser && trialInfo.used > 0) {
+    return (
+      <div className="bg-gradient-to-r from-orange-500 to-red-600 text-white py-4 px-6 rounded-2xl mb-8 shadow-lg">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+              <Zap className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold">⚡ Percobaan Gratis: {trialInfo.remaining}/{trialInfo.total}</h3>
+              <p className="text-orange-100">
+                {trialInfo.remaining > 0 
+                  ? `Sisa ${trialInfo.remaining} kali analisis gratis • Daftar untuk unlimited!`
+                  : 'Batas percobaan tercapai • Daftar sekarang untuk melanjutkan!'
+                }
+              </p>
+            </div>
+          </div>
+          <div className="hidden md:flex items-center">
+            <div className="text-right">
+              <div className="text-sm text-orange-100">Progress</div>
+              <div className="w-24 bg-white/20 rounded-full h-2 mt-1">
+                <div 
+                  className="bg-white h-2 rounded-full transition-all duration-300"
+                  style={{ width: `${(trialInfo.used / trialInfo.total) * 100}%` }}
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="bg-gradient-to-r from-green-500 to-blue-600 text-white py-4 px-6 rounded-2xl mb-8 shadow-lg">
       <div className="flex items-center justify-between">
@@ -46,7 +85,7 @@ const FreeTrialBanner: React.FC = () => {
           </div>
           <div>
             <h3 className="text-xl font-bold">🎉 Coba CekiCeki GRATIS!</h3>
-            <p className="text-green-100">Tanpa perlu daftar • Analisis instan • Deteksi ancaman canggih</p>
+            <p className="text-green-100">3 kali percobaan gratis • Analisis instan • Deteksi ancaman canggih</p>
           </div>
         </div>
         <div className="hidden md:flex items-center space-x-6">
@@ -83,6 +122,11 @@ const FreeTrialBanner: React.FC = () => {
             <strong>📊 Laporan Detail</strong>
             <p className="text-green-100">Penilaian ancaman dengan rekomendasi</p>
           </div>
+        </div>
+        <div className="mt-3 text-center">
+          <p className="text-sm text-yellow-200">
+            💡 <strong>Daftar gratis</strong> untuk analisis unlimited dan fitur premium!
+          </p>
         </div>
       </div>
     </div>

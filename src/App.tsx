@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { aiAnalysisService, type ThreatAnalysis } from './services/aiAnalysis';
 import { freeTrialService } from './services/freeTrialService';
+import { trialLimitService } from './services/trialLimitService';
 import { urlScannerService } from './services/urlScanner';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import DetectionForm from './components/DetectionForm';
 import Results from './components/Results';
 import FreeTrialBanner from './components/FreeTrialBanner';
+import TrialLimitModal from './components/TrialLimitModal';
 import Footer from './components/Footer';
 import ContactPage from './components/ContactPage';
 import AboutPage from './components/AboutPage';
@@ -24,9 +26,11 @@ const HomePage: React.FC<{
   error: string | null;
   usingFreeTrial: boolean;
   showFirebaseSetup: boolean;
+  showTrialLimit: boolean;
   handleAnalysis: (content: string, type: 'text' | 'image' | 'url') => void;
   resetAnalysis: () => void;
-}> = ({ result, isAnalyzing, error, usingFreeTrial, showFirebaseSetup, handleAnalysis, resetAnalysis }) => (
+  onCloseTrialLimit: () => void;
+}> = ({ result, isAnalyzing, error, usingFreeTrial, showFirebaseSetup, showTrialLimit, handleAnalysis, resetAnalysis, onCloseTrialLimit }) => (
   <>
     <Hero />
     <FeaturesSection />
@@ -54,6 +58,10 @@ const HomePage: React.FC<{
         />
       )}
     </main>
+    <TrialLimitModal 
+      isOpen={showTrialLimit}
+      onClose={onCloseTrialLimit}
+    />
   </>
 );
 
@@ -63,8 +71,18 @@ function App() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [usingFreeTrial, setUsingFreeTrial] = useState(true);
+  const [showTrialLimit, setShowTrialLimit] = useState(false);
 
   const handleAnalysis = async (content: string, type: 'text' | 'image' | 'url') => {
+    // Check trial limit for non-registered users
+    if (!currentUser) {
+      const canUseTrial = trialLimitService.canUseTrial();
+      if (!canUseTrial) {
+        setShowTrialLimit(true);
+        return;
+      }
+    }
+
     setIsAnalyzing(true);
     setError(null);
     
@@ -121,6 +139,11 @@ function App() {
       
       setResult(analysis);
       
+      // Increment trial count for non-registered users
+      if (!currentUser) {
+        trialLimitService.incrementTrialCount();
+      }
+
       // Save to history if user is logged in
       if (currentUser) {
         saveToHistory(content, type, analysis);
@@ -133,6 +156,11 @@ function App() {
       const fallbackAnalysis = await freeTrialService.analyzeText(content.toString());
       setResult(fallbackAnalysis);
       setUsingFreeTrial(true);
+
+      // Increment trial count even for fallback analysis
+      if (!currentUser) {
+        trialLimitService.incrementTrialCount();
+      }
     } finally {
       setIsAnalyzing(false);
     }
@@ -144,6 +172,9 @@ function App() {
     setError(null);
   };
 
+  const handleCloseTrialLimit = () => {
+    setShowTrialLimit(false);
+  };
   // Save analysis to history
   const saveToHistory = (content: string, type: 'text' | 'image' | 'url', result: ThreatAnalysis) => {
     if (!currentUser) return;
@@ -183,8 +214,10 @@ function App() {
                 error={error}
                 usingFreeTrial={usingFreeTrial}
                 showFirebaseSetup={!isConfigured}
+                showTrialLimit={showTrialLimit}
                 handleAnalysis={handleAnalysis}
                 resetAnalysis={resetAnalysis}
+                onCloseTrialLimit={handleCloseTrialLimit}
               />
             } 
           />
